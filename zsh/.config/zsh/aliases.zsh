@@ -6,6 +6,7 @@ alias tm="tmux new -A -s main"
 alias empty="find . -empty -type d -not -path '*/.git*' -not -path '*/.stfolder'"
 
 alias s="~/Mirko/sync_script/backup.sh"
+alias bs="~/.config/zsh/scripts/backup-status.sh"
 
 alias cigla='ssh cigla'
 alias malina='ssh malina'
