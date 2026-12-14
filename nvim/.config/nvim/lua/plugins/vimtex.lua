@@ -48,16 +48,35 @@ local function init_vimtex()
   -- Tips and Tricks
   -- https://jdhao.github.io/2019/03/26/nvim_latex_write_preview/
 
-  local opts = { noremap = true, silent = true }
-  local keymap = vim.api.nvim_set_keymap
-  keymap("v", "ti", "xi \\textit{}<Esc>P", opts)
-  keymap("v", "tb", "xi \\textbf{}<Esc>P", opts)
-  keymap("v", "tu", "xi \\underline{}<Esc>P", opts)
-  keymap("v", "tr", "xi \\mathrm{}<Esc>PBhx", opts)
-  keymap("n", "tr", "vxi \\mathrm{}<Esc>PBhx", opts)
-  keymap("v", "tm", "xi \\mathbf{}<Esc>PBhx", opts)
-  keymap("n", "tm", "vxi \\mathbf{}<Esc>PBhx", opts)
-  keymap("n", "td", "O% TODO: ", opts)
+  -- TeX tools: keys under <localleader>t (\t), only in TeX buffers.
+  -- Press \t and wait: which-key lists them as the group "TeX tools".
+  vim.api.nvim_create_autocmd("FileType", {
+    pattern = "tex",
+    group = vim.api.nvim_create_augroup("tex_tools", { clear = true }),
+    callback = function(args)
+      local function map(mode, key, rhs, desc)
+        vim.keymap.set(mode, "<localleader>t" .. key, rhs, { buffer = args.buf, silent = true, desc = desc })
+      end
+      map("x", "i", "xi \\textit{}<Esc>P", "Wrap in \\textit{}")
+      map("x", "b", "xi \\textbf{}<Esc>P", "Wrap in \\textbf{}")
+      map("x", "u", "xi \\underline{}<Esc>P", "Wrap in \\underline{}")
+      map("x", "r", "xi \\mathrm{}<Esc>PBhx", "Wrap in \\mathrm{}")
+      map("n", "r", "vxi \\mathrm{}<Esc>PBhx", "Wrap character in \\mathrm{}")
+      map("x", "m", "xi \\mathbf{}<Esc>PBhx", "Wrap in \\mathbf{}")
+      map("n", "m", "vxi \\mathbf{}<Esc>PBhx", "Wrap character in \\mathbf{}")
+      map("n", "d", "O% TODO: ", "Insert a TODO comment above")
+      map("n", "p", ":call OtvoriTexZaPdf()<CR>", "Open the .tex of the PDF figure")
+      map("n", "h", ":call AddToFile()<CR>", "Add word to vnms-slogovi.tex")
+      map("x", "l", ":call SrediMatlabLatex()<CR>", "Clean MATLAB LaTeX")
+      local ok, wk = pcall(require, "which-key")
+      if ok then
+        wk.add({
+          { "<localleader>l", group = "vimtex", buffer = args.buf, mode = { "n", "x" } },
+          { "<localleader>t", group = "TeX tools", buffer = args.buf, mode = { "n", "x" } },
+        })
+      end
+    end,
+  })
 
   vim.g["tex_flavor"] = "latex"
   -- Fast folding
@@ -65,15 +84,17 @@ local function init_vimtex()
   vim.g["tex_fold_enabled"] = 1
 
   -- Dodaj zbor za delenje na slogovi
+  -- (inserts the word under the cursor as line 2, after "\hyphenation{")
   vim.cmd([[
     function! AddToFile()
-      let file = "/home/mirko/Dropbox/Mirko/vnms/vnms-latex/vnms-slogovi.tex"
+      let file = expand("~/Mirko/vnms/vnms-latex/vnms-slogovi.tex")
       let current_word = expand("<cword>")
-      silent exec "!sed -i '2i" . current_word . "' " . file
+      let lines = readfile(file)
+      call insert(lines, current_word, 1)
+      call writefile(lines, file)
       echon "Додаден збор: " . current_word
     endfunction
     ]])
-  keymap("n", "<C-a>", ":call AddToFile()<CR>", opts)
 
   -- Otvori ja orginalnata tex datoteka za tekovnata pdf slika
   -- na primer ako kursorot e nad sliki/vodovi/ednofazen.pdf ke se otvori datotekata sliki/vodovi/ednofazen.tex
@@ -85,7 +106,6 @@ local function init_vimtex()
       exec ":e " . datoteka
     endfunction
     ]])
-  keymap("n", "gt", ":call OtvoriTexZaPdf()<CR>", opts)
 
   -- g - global
   -- e - suppress errors
@@ -102,7 +122,6 @@ local function init_vimtex()
         :noh
     endfunction
     ]])
-  keymap("v", "tl", ":call SrediMatlabLatex()<CR>", opts)
 end
 
 return {
