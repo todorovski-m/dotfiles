@@ -68,11 +68,39 @@ local function init_vimtex()
       map("n", "p", ":call OtvoriTexZaPdf()<CR>", "Open the .tex of the PDF figure")
       map("n", "h", ":call AddToFile()<CR>", "Add word to vnms-slogovi.tex")
       map("x", "l", ":call SrediMatlabLatex()<CR>", "Clean MATLAB LaTeX")
+      -- vimtex's "surround with an environment": as an operator (\teip) and
+      -- for a selection. vimtex has no key for the operator, and <F6> in
+      -- normal mode is :VimtexView (autocmds.lua).
+      local function plug(mode, key, rhs, desc)
+        vim.keymap.set(mode, "<localleader>t" .. key, rhs, { buffer = args.buf, remap = true, desc = desc })
+      end
+      plug("n", "e", "<Plug>(vimtex-env-surround-operator)", "Surround lines with environment (motion)")
+      plug("x", "e", "<Plug>(vimtex-env-surround-visual)", "Surround lines with environment")
       local ok, wk = pcall(require, "which-key")
       if ok then
         wk.add({
           { "<localleader>l", group = "vimtex", buffer = args.buf, mode = { "n", "x" } },
           { "<localleader>t", group = "TeX tools", buffer = args.buf, mode = { "n", "x" } },
+          -- Names for vimtex's own toggle, change and delete keys.
+          { "ts", group = "toggle (vimtex)", buffer = args.buf, mode = { "n", "x" } },
+          { "tsf", desc = "Fraction: \\frac{a}{b} <-> a/b", buffer = args.buf, mode = { "n", "x" } },
+          { "tss", desc = "Environment star: equation <-> equation*", buffer = args.buf },
+          { "tsc", desc = "Command star: \\section <-> \\section*", buffer = args.buf },
+          { "tse", desc = "List: itemize <-> enumerate", buffer = args.buf },
+          { "ts$", desc = "Math: $...$ -> \\[...\\] -> equation", buffer = args.buf },
+          { "tsd", desc = "Delimiter: ( <-> \\left(", buffer = args.buf, mode = { "n", "x" } },
+          { "tsD", desc = "Delimiter: toggle in reverse order", buffer = args.buf, mode = { "n", "x" } },
+          { "tsb", desc = "Line break \\\\ on or off", buffer = args.buf },
+          { "cs", group = "change (vimtex)", buffer = args.buf },
+          { "cse", desc = "Change environment", buffer = args.buf },
+          { "csc", desc = "Change command", buffer = args.buf },
+          { "cs$", desc = "Change math environment", buffer = args.buf },
+          { "csd", desc = "Change delimiter", buffer = args.buf },
+          { "ds", group = "delete (vimtex)", buffer = args.buf },
+          { "dse", desc = "Delete environment", buffer = args.buf },
+          { "dsc", desc = "Delete command", buffer = args.buf },
+          { "ds$", desc = "Delete math environment", buffer = args.buf },
+          { "dsd", desc = "Delete delimiter", buffer = args.buf },
         })
       end
     end,
