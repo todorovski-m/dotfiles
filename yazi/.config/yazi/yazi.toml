@@ -5,6 +5,9 @@
 [mgr]
 ratio       = [ 1, 1, 2 ]
 show_hidden = true
+# Newest first (press ,a for alphabetical)
+sort_by      = "mtime"
+sort_reverse = true
 
 [preview]
 # Defaults (600x900) are too small on a 4K screen.
