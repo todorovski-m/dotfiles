@@ -93,6 +93,8 @@ brew "libgit2@1.7"
 brew "libraw"
 # Find what models run on your hardware
 brew "llmfit"
+# Unified display of technical and tag data for audio/video
+brew "media-info"
 # Fast and user friendly build system
 brew "meson"
 # Programs that partition graphs and order matrices
@@ -117,6 +119,8 @@ brew "pandoc"
 brew "pandoc-crossref"
 # Password manager
 brew "pass"
+# Paste PNG into files
+brew "pngpaste"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # Object-relational database system
@@ -135,6 +139,8 @@ brew "qt@5"
 brew "ranger"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+# SVG rendering tool and library
+brew "resvg"
 # Utility that provides fast incremental file transfer
 brew "rsync"
 # Powerful, clean, object-oriented scripting language
@@ -143,6 +149,8 @@ brew "ruby", link: false
 brew "scotch"
 # Display and control your Android device
 brew "scrcpy"
+# 7-Zip is a file archiver with a high compression ratio
+brew "sevenzip"
 # Cross-shell prompt for astronauts
 brew "starship"
 # Strong open-source chess engine
