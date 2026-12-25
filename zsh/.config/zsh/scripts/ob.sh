@@ -39,7 +39,8 @@ else
   BOLD=""; GREEN=""; YELLOW=""; RED=""; DIM=""; OFF=""
 fi
 
-usage() { sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//'; }
+# The comment block at the top of this file is the help text.
+usage() { awk 'NR > 1 { if (!/^#/) exit; sub(/^# ?/, ""); print }' "$0"; }
 die() { echo "${RED}$*${OFF}" >&2; exit 1; }
 warn() { echo "${YELLOW}$*${OFF}" >&2; }
 
@@ -175,6 +176,8 @@ cmd_status() {
       if same "$CHECKOUT/$rel" "$BASE/$rel"; then n_unch=$((n_unch + 1)); continue; fi
       if ((on_mac)) && [[ -e "$ICLOUD/$rel" ]] && ! same "$ICLOUD/$rel" "$BASE/$rel" && ! same "$ICLOUD/$rel" "$CHECKOUT/$rel"; then
         echo "  ${YELLOW}changed here and in iCloud${OFF}  $rel"; n_both=$((n_both + 1))
+      elif ((on_mac)) && [[ ! -e "$ICLOUD/$rel" ]] && ! icloud_placeholder "$rel"; then
+        echo "  ${YELLOW}changed, deleted in iCloud${OFF}  $rel"; n_both=$((n_both + 1))
       else
         echo "  ${GREEN}changed${OFF}                     $rel"; n_chg=$((n_chg + 1))
       fi
@@ -189,7 +192,7 @@ cmd_status() {
   if (( n_unch + n_chg + n_new + n_del + n_both == 0 )); then
     echo "  Nothing checked out."
   else
-    echo "  $n_chg changed, $n_new new, $n_del deleted, $n_unch unchanged$( ((on_mac)) && echo ", $n_both changed in iCloud as well (will become \"($TAG)\" copies)")"
+    echo "  $n_chg changed, $n_new new, $n_del deleted, $n_unch unchanged$( ((on_mac)) && echo ", $n_both changed or deleted in iCloud as well (will become \"($TAG)\" copies)")"
   fi
   st=$(syncthing_state)
   case "$st" in
