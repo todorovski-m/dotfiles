@@ -18,8 +18,8 @@
 # ob out keeps an untouched copy of each file in Obsidian-checkout/.ob-base, so
 # ob in can tell who changed what:
 #   changed only in the checkout  -> copied into iCloud
-#   changed in iCloud as well     -> saved next to it as "Name (Manjaro).md"
-#   new in the checkout           -> copied into iCloud ("(Manjaro)" name if taken)
+#   changed in iCloud as well     -> saved next to it as "Name (Linux).md"
+#   new in the checkout           -> copied into iCloud ("(Linux)" name if taken)
 #   deleted in the checkout       -> only reported; iCloud keeps the note
 # Compatible with bash 3.2 and with GNU and BSD tools.
 set -uo pipefail
@@ -29,7 +29,7 @@ CHECKOUT="${OB_CHECKOUT:-$HOME/Mirko/research/Obsidian-checkout}"
 ICLOUD="${OB_ICLOUD:-$HOME/Library/Mobile Documents/iCloud~md~obsidian/Documents}"
 ARCHIVE="${OB_ARCHIVE:-$HOME/.local/state/ob/archive}"
 SYNC_ROOT="${OB_SYNC_ROOT:-$HOME/Mirko}"   # the Syncthing folder that holds CHECKOUT
-TAG="${OB_TAG:-Manjaro}"                   # used in conflict copy names
+TAG="${OB_TAG:-Linux}"                   # used in conflict copy names
 KEEP_DAYS=30
 BASE="$CHECKOUT/.ob-base"
 
@@ -71,7 +71,7 @@ icloud_placeholder() {
   [[ -e "$ICLOUD/$dir/.$name.icloud" ]]
 }
 
-# "dir/Note.md" -> "dir/Note (Manjaro).md", or "(Manjaro 2)" etc. if taken.
+# "dir/Note.md" -> "dir/Note (Linux).md", or "(Linux 2)" etc. if taken.
 conflict_path() {
   local path=$1 dir file stem ext cand n=2
   dir=$(dirname "$path"); file=$(basename "$path")
