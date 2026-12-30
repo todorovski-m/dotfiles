@@ -1,2 +1,4 @@
 [flavor]
-dark = "tokyo-night"
+dark  = "tokyo-night"
+# Also when yazi takes the terminal for a light one, which can happen by mistake
+light = "tokyo-night"
