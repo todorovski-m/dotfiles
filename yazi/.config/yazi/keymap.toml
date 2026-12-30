@@ -26,4 +26,11 @@ prepend_keymap = [
 	# Plugins
 	{ on = "l", run = "plugin smart-enter",             desc = "Enter the child directory, or open the file" },
 	{ on = "T", run = "plugin toggle-pane max-preview", desc = "Maximize or restore the preview pane" },
+	{ on = [ "g", "s" ], run = "plugin vcs-files",       desc = "Show files changed in git" },
+
+	# Projects: all open tabs, saved under a name
+	{ on = [ "W", "s" ], run = "plugin projects save",      desc = "Save tabs as a project" },
+	{ on = [ "W", "l" ], run = "plugin projects load",      desc = "Load a project" },
+	{ on = [ "W", "w" ], run = "plugin projects load_last", desc = "Load the last used project" },
+	{ on = [ "W", "d" ], run = "plugin projects delete",    desc = "Delete a project" },
 ]

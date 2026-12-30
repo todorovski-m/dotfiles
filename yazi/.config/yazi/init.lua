@@ -9,3 +9,6 @@ require("git"):setup {
 require("zoxide"):setup {
 	update_db = true,
 }
+
+-- Save and load sets of tabs (keys under W); nothing is loaded automatically
+require("projects"):setup {}
