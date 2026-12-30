@@ -1,0 +1,26 @@
+# Only look at sizes: d would delete permanently (in yazi it moves to the Trash)
+no-delete: true
+# When something in each folder last changed
+show-mtime: true
+# Left arrow can go above the folder gdu was started in
+browse-parent-dirs: true
+
+style:
+  selected-row:
+    text-color: "#15161e"
+    background-color: "#e0af68"
+  marked:
+    text-color: "#c0caf5"
+    background-color: "#9d7cd8"
+  header:
+    text-color: "#15161e"
+    background-color: "#7aa2f7"
+    hidden: false
+  footer:
+    text-color: "#a9b1d6"
+    background-color: "#16161e"
+    number-color: "#e0af68"
+  result-row:
+    number-color: "#bb9af7"
+    directory-color: "#7dcfff"
+

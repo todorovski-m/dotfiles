@@ -59,6 +59,8 @@ brew "fzf"
 brew "gawk"
 # New file format for still image compression
 brew "jpeg-xl"
+# Disk usage analyzer with console interface written in Go
+brew "gdu"
 # GitHub command-line tool
 brew "gh"
 # Toolkit for creating graphical user interfaces
@@ -99,8 +101,6 @@ brew "media-info"
 brew "meson"
 # Programs that partition graphs and order matrices
 brew "metis"
-# NCurses Disk Usage
-brew "ncdu"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Open-source, cross-platform JavaScript runtime environment

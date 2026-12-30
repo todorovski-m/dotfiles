@@ -2,6 +2,8 @@ alias v="nvim"
 alias cp="cp -iv"
 alias mv="mv -iv"
 alias du="du -h"
+# Homebrew installs gdu as gdu-go, because coreutils has a gdu (GNU du) too
+command -v gdu-go >/dev/null && alias gdu="gdu-go"
 alias tm="tmux new -A -s main"
 alias empty="find . -empty -type d -not -path '*/.git*' -not -path '*/.stfolder'"
 
