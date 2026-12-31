@@ -45,7 +45,8 @@ require("lazy").setup({
     fallback = true, -- install from GitHub if there is no local copy
   },
   install = { colorscheme = { "tokyonight", "habamax" } },
-  checker = { enabled = true }, -- automatically check for plugin updates
+  -- check for plugin updates on the Mac only; the others follow its versions
+  checker = { enabled = vim.fn.has("mac") == 1 },
   performance = {
     rtp = {
       -- disable some rtp plugins
