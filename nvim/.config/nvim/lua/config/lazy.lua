@@ -6,7 +6,19 @@ if not vim.loop.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(vim.env.LAZY or lazypath)
 
+-- Only the Mac writes the shared lazy-lock.json. The other computers work on a
+-- private copy, renewed at every start: use ":Lazy restore" there to get the
+-- Mac's plugin versions.
+local lockfile = vim.fn.stdpath("config") .. "/lazy-lock.json"
+if vim.fn.has("mac") == 0 then
+  local shared = lockfile
+  lockfile = vim.fn.stdpath("state") .. "/lazy-lock.json"
+  vim.fn.mkdir(vim.fn.stdpath("state"), "p")
+  vim.uv.fs_copyfile(shared, lockfile)
+end
+
 require("lazy").setup({
+  lockfile = lockfile,
   spec = {
     -- add LazyVim and import its plugins
     { "LazyVim/LazyVim", import = "lazyvim.plugins" },
