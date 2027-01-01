@@ -15,6 +15,7 @@ prepend_keymap = [
 	{ on = [ "g", "r" ], run = "cd ~/Mirko/research", desc = "Go research" },
 	{ on = [ "g", "v" ], run = "cd ~/Mirko/vnms",     desc = "Go vnms" },
 	{ on = [ "g", "D" ], run = "cd ~/Desktop",        desc = "Go Desktop" },
+	{ on = [ "g", "o" ], run = "cd '~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Review'", desc = "Go Obsidian Review" },
 
 	# Commands
 	{ on = [ "g", "i" ], run = "shell 'lazygit' --block",         desc = "Open lazygit here" },
