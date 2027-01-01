@@ -136,13 +136,17 @@ vim.keymap.set("n", "<leader>rc", function()
   -- run pandoc:
   -- --to=plain removes markdown syntax but keeps layout
   -- --wrap=none prevents weird line breaks in journal text boxes
-  local cmd = string.format("pandoc %s --to=plain --wrap=none -o %s", file, output)
+  local cmd = string.format(
+    "pandoc %s --from=markdown+wikilinks_title_after_pipe --to=plain --wrap=none -o %s",
+    vim.fn.shellescape(file),
+    vim.fn.shellescape(output)
+  )
 
   vim.fn.system(cmd)
   if vim.v.shell_error == 0 then
     vim.notify("Review converted to " .. output, vim.log.levels.INFO)
     -- Open the converted .txt file in a vertical split
-    vim.cmd("vsplit " .. output)
+    vim.cmd("vsplit " .. vim.fn.fnameescape(output))
   else
     vim.notify("Pandoc conversion failed", vim.log.levels.ERROR)
   end
